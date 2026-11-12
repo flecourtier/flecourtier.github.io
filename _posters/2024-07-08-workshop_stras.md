@@ -8,4 +8,5 @@ date: 2024-07-08
 location: "UFR, Strasbourg, France"
 showonmap: true
 posterurl: "/images/posters/2024_07_08.pdf"
+website: "https://irma.math.unistra.fr/~micheldansac/SciML2024/"
 ---

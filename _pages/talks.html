@@ -11,19 +11,24 @@ author_profile: true
 
 {% endif %}
 
-{% assign talk_categories = "conference,non-official,other" | split: "," %}
+{% assign talk_categories = "conference,seminar,thesis,non-official,other" | split: "," %}
 {% for category in talk_categories %}
   {% assign title_shown = false %}
   {% for post in site.talks reversed %}
-    {% if post.category != category %}
+    {% assign post_category = post.category | default: "other" %}
+    {% if post_category != category %}
       {% continue %}
     {% endif %}
     {% unless title_shown %}
       {% case category %}
         {% when "conference" %}
-          {% assign category_title = "Conferences" %}
+          {% assign category_title = "Conferences & Workshops" %}
+        {% when "seminar" %}
+          {% assign category_title = "Seminars" %}
         {% when "non-official" %}
           {% assign category_title = "Supplementary Talks" %}
+        {% when "thesis" %}
+          {% assign category_title = "PhD Thesis" %}
         {% when "other" %}
           {% assign category_title = "Other Talks" %}
         {% else %}

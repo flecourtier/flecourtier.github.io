@@ -41,8 +41,11 @@ layout: default
         {% assign display_location = page.location_display | default: page.location %}
         {% if display_location %}<br><i class="fa fa-fw fa-map-marker" aria-hidden="true"></i> {{ display_location }}{% endif %}
         </p>
-        {% if page.posterurl %}
-          <p><a href="{{ page.posterurl | prepend: base_path }}" class="btn btn--primary">Download Poster</a></p>
+        {% if page.posterurl or page.website %}
+          <p>
+            {% if page.posterurl %}<a href="{{ page.posterurl | prepend: base_path }}" class="btn btn--primary">Download Poster</a>{% endif %}
+            {% if page.website %}<a href="{{ page.website }}" class="btn" target="_blank" rel="noopener">Event website</a>{% endif %}
+          </p>
         {% endif %}
 
         </header>
@@ -52,13 +55,6 @@ layout: default
         {{ content }}
         {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>
-
-      <footer class="page__meta">
-        {% if site.data.ui-text[site.locale].meta_label %}
-          <h4 class="page__meta-title">{{ site.data.ui-text[site.locale].meta_label }}</h4>
-        {% endif %}
-        {% include page__taxonomy.html %}
-      </footer>
 
       {% if page.share %}{% include social-share.html %}{% endif %}
 

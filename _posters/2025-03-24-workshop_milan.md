@@ -8,4 +8,5 @@ date: 2025-03-24
 location: "Politecnico di Milano, Milan, Italy"
 showonmap: true
 posterurl: "/images/posters/2025_03_24.pdf"
+website: "https://www.mate.polimi.it/events/EMS-TAG-SciML-25/index.php"
 ---

@@ -8,4 +8,5 @@ date: 2025-02-20
 location: "ENSAM, Paris, France"
 showonmap: true
 slidesurl: "/images/talks/2025_02_20.pdf"
+website: "https://dte_aicomas_2025.iacm.info"
 ---

@@ -40,8 +40,12 @@
     {% if post.date %}<p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {{ post.date | date: '%B %d, %Y' }}</p>{% endif %}
     {% assign display_location = post.location_display | default: post.location %}
     {% if display_location %}<p class="page__meta"><i class="fa fa-map-marker" aria-hidden="true"></i> {{ display_location }}</p>{% endif %}
-    {% if post.posterurl %}
-      <p><a href="{{ post.posterurl | prepend: base_path }}">Download Poster</a></p>
+    {% if post.posterurl or post.website %}
+      <p>
+        {% if post.posterurl %}<a href="{{ post.posterurl | prepend: base_path }}">Download Poster</a>{% endif %}
+        {% if post.posterurl and post.website %} &middot; {% endif %}
+        {% if post.website %}<a href="{{ post.website }}" target="_blank" rel="noopener">Event website</a>{% endif %}
+      </p>
     {% endif %}
   </article>
 </div>
