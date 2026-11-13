@@ -19,7 +19,7 @@ PhD thesis in Mathematics, University of Strasbourg (ED MSII 269), conducted as 
 <div class="cv-download-links">
   <a href="{{ base_path }}/files/thesis/manuscrit.pdf" class="btn cv-download-button" download>Manuscript (English)</a>
   <a href="{{ base_path }}/files/thesis/resume_court.pdf" class="btn cv-download-button" download>Short summary (French)</a>
-  <!-- <a href="{{ base_path }}/files/thesis/resume_long.pdf" class="btn cv-download-button" download>Long summary (French)</a> -->
+  <a href="{{ base_path }}/files/thesis/resume_long.pdf" class="btn cv-download-button" download>Long summary (French)</a>
   <!-- <a href="{{ base_path }}/images/talks/2026_12_04.pdf" class="btn cv-download-button" download>Defense slides</a> -->
 </div>
 
