@@ -22,5 +22,3 @@ PhD thesis in Mathematics, University of Strasbourg (ED MSII 269), conducted as 
   <a href="{{ base_path }}/files/thesis/resume_long.pdf" class="btn cv-download-button" download>Long summary (French)</a>
   <!-- <a href="{{ base_path }}/images/talks/2026_12_04.pdf" class="btn cv-download-button" download>Defense slides</a> -->
 </div>
-
-*The manuscript is the version sent to the reviewers (November 2026). It will be updated after their feedback.*
