@@ -91,9 +91,12 @@
 \newcommand{\cvsep}{~$\boldsymbol{\cdot}$\space}
 \NewDocumentCommand{\cvitems}{sm}{{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000%
     \foreach \item [count=\i, remember=\i as \lastn] in {#2} {%
-        \ifnum\i=1 \item\else \cvsep \item\fi%
+        \ifnum\i=1 \mbox{\item}\else \cvsep \mbox{\item}\fi%
     }%
 \IfBooleanF{#1}{\par}}}
+
+% Subsection style: grey small caps followed by a thin rule up to the margin
+\RenewDocumentCommand{\subsection}{sm}{\par\vspace{0.4em}\cvitem{}{\textcolor{body}{\textsc{#2}}~\textcolor{body!35}{\leaders\hbox{\rule[0.6ex]{1pt}{0.4pt}}\hfill}}}
 
 \begin{document}
     \makecvtitle 
@@ -108,7 +111,7 @@
 
         \cventry{2023 - 2026}{\textbf{PhD}\normalfont\ in Mathematics}{University of Strasbourg}{}{France}{
             \raggedright\textit{Subject:} Hybrid finite element and neural network methods for parametric PDEs. \\
-            \textit{Supervised by:} \mbox{Emmanuel Franck} (director), \mbox{Michel Duprez} and \mbox{Vanessa Lleras}. \\
+            \textit{Supervised by:} \mbox{Emmanuel Franck} (director), \mbox{Michel Duprez} (co-director) and \mbox{Vanessa Lleras}. \\
             \textit{Defended on:} December 4, 2026, IRMA, Strasbourg. \\
             \textit{Committee:}
             \begin{itemize}
@@ -117,11 +120,14 @@
             \end{itemize}
             \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/thesis/}{Manuscript, summaries and defense slides.}
         }
-        \cventry{2021 - 2023}{\textbf{Master}\normalfont\ in Scientific Computing and Mathematics of Information (CSMI), with honors, \mbox{\textsl{University of Strasbourg},~France}}{}{}{}{}
+        \cventry{2021 - 2023}{\textbf{Master}\normalfont\ in Scientific Computing and Mathematics of Information (CSMI), with honors, \mbox{\textsl{University of Strasbourg},~France}}{}{}{}{
+            \raggedright\textit{Specializations:} numerical analysis of PDEs, finite elements, high-performance computing, optimization.
+        }
         \cventry{2018 - 2021}{\textbf{Bachelor}\normalfont\ in Applied Mathematics, with honors, \mbox{\textsl{University of Strasbourg},~France}}{}{}{}{}
         \cventry{2018}{\textbf{Scientific Baccalaureate}}{Lyc\'ee Le Corbusier}{Illkirch}{France}{}
 
     \section{Experience}
+        \enlargethispage{2\baselineskip} % keeps the M1 internship on page 1
 
         \cventry{Starting \\ February 2027}{Postdoctoral researcher\normalfont\ -- SPARCL project}{M2N, Cnam}{Paris}{France}
         {%
@@ -132,7 +138,7 @@
         \cventry{2023 - 2026}{PhD candidate}{Mimesis, Inria}{Strasbourg}{France}
         {%
             \textit{Subject:} Hybrid finite element and neural network methods for parametric PDEs. \\
-            \textit{Supervised by:} Emmanuel Franck (director), Michel Duprez and Vanessa Lleras. \\
+            \textit{Supervised by:} Emmanuel Franck (director), Michel Duprez (co-director) and Vanessa Lleras. \\
             \textit{Work:}
             \begin{itemize}
                 \item Enrichment of Lagrange finite element spaces with a neural prior (PINNs), with \mbox{error estimates}.
@@ -157,26 +163,26 @@
 
     \section{Publications}
 
-        \cventry{(In prep.)}{\normalfont E. Franck, R. Imbach, V. Michel-Dansac, M. Boileau, \underline{F. Lecourtier}, V. Bertrand, \mbox{V. Italiano}, N. Pailliez, C. Rousselot, G. Sambataro, N. Schwencke. \textbf{ScimBa: From classical numerical methods to learnable solvers}.}{}{}{}{}
+    \subsection{Published article}
 
-        \cventry{(In prep.)}{\normalfont M. Duprez, E. Franck, \underline{F. Lecourtier}, V. Lleras, V. Michel-Dansac. \textbf{Learnable Galerkin methods: neural enrichment of finite element bases trained through the solver}.}{}{}{}{}
-
-        \cventry{2026}{\normalfont H. Barucq, M. Duprez, F. Faucher, E. Franck, \underline{F. Lecourtier}, V. Lleras, V. Michel-Dansac, N. Victorion. \textbf{Enriching continuous Lagrange finite element approximation spaces using neural networks}. Mathematical Modelling and Numerical Analysis (M2AN).}{}{}{}{
+        \cventry{2026}{\normalfont H. Barucq, M. Duprez, F. Faucher, E. Franck, \underline{F. Lecourtier}, V. Lleras, V. Michel-Dansac, N. Victorion. \textbf{Enriching continuous Lagrange finite element approximation spaces using neural networks}. ESAIM: Mathematical Modelling and Numerical Analysis (M2AN), vol.~60, no.~2, pp.~541--603.}{}{}{}{
             (\Colorhref{https://doi.org/10.1051/m2an/2026007}{pdf}), (\Colorhref{https://arxiv.org/abs/2502.04947}{preprint [arXiv}, \Colorhref{https://hal.science/hal-04935072v4/document}{HAL]})
         }
 
+    
+
+    \subsection{Articles in preparation}
+
+        \cventry{(In prep.)}{\normalfont M. Duprez, E. Franck, \underline{F. Lecourtier}, V. Lleras, V. Michel-Dansac. \textbf{Learnable Galerkin methods: neural enrichment of finite element bases trained through the solver}.}{}{}{}{}
+
+        \cventry{(In prep.)}{\normalfont E. Franck, R. Imbach, V. Michel-Dansac, M. Boileau, \underline{F. Lecourtier}, V. Bertrand, \mbox{V. Italiano}, N. Pailliez, C. Rousselot, G. Sambataro, N. Schwencke. \textbf{ScimBa: From classical numerical methods to learnable solvers}.}{}{}{}{}
+
     \section{Talks and posters}
+
+    \subsection{Conference talks}
 
         \cventry{2026\\14 December}{NeuralFEM Workshop 2026}{IRMA}{Strasbourg}{France}{
             \textcolor{link}{\faLink} \Colorhref{https://michelduprez.fr/neuralFEM/}{Website.}
-        }
-
-        \cventry{2026\\24 November}{PDE seminar}{IRMA}{Strasbourg}{France}{
-            \textcolor{link}{\faLink} \Colorhref{https://irma.math.unistra.fr/index.html}{Website.} \qquad \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/images/talks/2026_11_24.pdf}{Slides.}
-        }
-
-        \cventry{2026\\10 November}{MACS seminar}{IMAG Institute}{Montpellier}{France}{
-            \textcolor{link}{\faLink} \Colorhref{https://imag.umontpellier.fr/?page_id=625&idsem=8}{Website.} \qquad \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/images/talks/2026_11_10.pdf}{Slides.}
         }
 
         \cventry{2026\\3 July}{SciCADE 2026}{George Square campus}{Edinburgh}{United Kingdom}{
@@ -187,20 +193,32 @@
             \textcolor{link}{\faLink} \Colorhref{https://canum2026.math.cnrs.fr/fr/}{Website.} \qquad \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/images/talks/2026_06_04.pdf}{Slides.}
         }
 
-        \cventry{2025\\17 December}{PhD student seminar}{IMAG Institute}{Montpellier}{France}{
-            \textcolor{link}{\faLink} \Colorhref{https://imag.umontpellier.fr/?page_id=625&idsem=596}{Website.} \qquad \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/images/talks/2025_12_17.pdf}{Slides.}
-        }
-
         \cventry{2025\\15 July}{ICOSAHOM 2025}{McGill University}{Montreal}{Canada}{
             \textcolor{link}{\faLink} \Colorhref{https://icosahom2025.org/}{Website.} \qquad \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/images/talks/2025_07_15.pdf}{Slides.}
         }
 
-        \cventry{2025\\24 March}{EMS-TAG-SciML-25}{Polytechnic University of Milan}{Milan}{Italy}{
-            \textcolor{link}{\faLink} \Colorhref{https://www.mate.polimi.it/events/EMS-TAG-SciML-25/index.php}{Website.} \qquad \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/images/posters/2025_03_24.pdf}{Poster.}
-        }
-
         \cventry{2025\\20 February}{DTE \& AICOMAS 2025}{Arts et Métiers - ENSAM}{Paris}{France}{
             \textcolor{link}{\faLink} \Colorhref{https://dte_aicomas_2025.iacm.info/organizers}{Website.} \qquad \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/images/talks/2025_02_20.pdf}{Slides.}
+        }
+
+    \subsection{Seminars}
+
+        \cventry{2026\\24 November}{PDE seminar}{IRMA}{Strasbourg}{France}{
+            \textcolor{link}{\faLink} \Colorhref{https://irma.math.unistra.fr/index.html}{Website.} \qquad \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/images/talks/2026_11_24.pdf}{Slides.}
+        }
+
+        \cventry{2026\\10 November}{MACS seminar}{IMAG Institute}{Montpellier}{France}{
+            \textcolor{link}{\faLink} \Colorhref{https://imag.umontpellier.fr/?page_id=625&idsem=8}{Website.} \qquad \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/images/talks/2026_11_10.pdf}{Slides.}
+        }
+
+        \cventry{2025\\17 December}{PhD student seminar}{IMAG Institute}{Montpellier}{France}{
+            \textcolor{link}{\faLink} \Colorhref{https://imag.umontpellier.fr/?page_id=625&idsem=596}{Website.} \qquad \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/images/talks/2025_12_17.pdf}{Slides.}
+        }
+
+    \subsection{Posters}
+
+        \cventry{2025\\24 March}{EMS-TAG-SciML-25}{Polytechnic University of Milan}{Milan}{Italy}{
+            \textcolor{link}{\faLink} \Colorhref{https://www.mate.polimi.it/events/EMS-TAG-SciML-25/index.php}{Website.} \qquad \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/images/posters/2025_03_24.pdf}{Poster.}
         }
 
         \cventry{2024\\29 October}{CJC-MA 2024}{École Normale Supérieure de Lyon}{Lyon}{France}{
@@ -211,11 +229,13 @@
             \textcolor{link}{\faLink} \Colorhref{https://irma.math.unistra.fr/~micheldansac/SciML2024/index.html}{Website.} \qquad \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/images/posters/2024_07_08.pdf}{Poster.}
         }
 
+    
+
     \section{Teaching and outreach}
 
         \cventry{2025 - 2026}{Teaching assistant}{UFR de mathématique et d'informatique}{Strasbourg}{France}{
-            50 h of computer science labs in Python (L1, L2). \\
-            14 h of integrated computer science lectures in Python (L2).
+            42 h of computer science labs in Python (L1, L2). \\
+            14 h of computer science lectures in Python (L2).
         }
 
         \cventry{2025\\(3-day event)}{Rendez-vous des Jeunes Math\'ematiciennes et Informaticiennes (RJMI)}{UFR de mathématique et d'informatique}{Strasbourg}{France}{
@@ -223,11 +243,13 @@
         }
 
         \cventry{2024 - 2025}{Teaching assistant}{UFR de mathématique et d'informatique}{Strasbourg}{France}{
-            64 h of computer science labs in Python (L1, L2) and C++ (L3).
+            50 h of computer science tutorials in Python (L2) and C++ (L3). \\
+            14 h of computer science labs in Python (L1).
         }
 
         \cventry{2023 - 2024}{Teaching assistant}{UFR de mathématique et d'informatique}{Strasbourg}{France}{
-            50 h of computer science labs in Python (L2) and C++ (L3).
+            34 h of computer science tutorials in C++ (L3). \\
+            16 h of computer science labs in Python (L2).
         }
         
     \section{Skills}
