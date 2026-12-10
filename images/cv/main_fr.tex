@@ -34,18 +34,44 @@
 
 \nopagenumbers
 
+\usepackage{needspace}
+% Évite qu'un titre de section reste seul en bas de page
+\pretocmd{\section}{\needspace{3\baselineskip}}{}{}
+
+% Ajustements de l'en-tête (sans modifier moderncvheadi.sty) :
+% - e-mails placés en dernier dans le bloc de coordonnées ;
+% - bloc aligné sur le haut de la photo et décalé vers la droite de \cvheadshift.
+\newlength{\cvheadshift}\setlength{\cvheadshift}{0.3cm}
+\makeatletter
+\patchcmd{\makecvhead}
+  {\ifthenelse{\isundefined{\@email}}{}{\makenewline\emailsymbol\emaillink{\@email}}%
+        \ifthenelse{\isundefined{\@emailtwo}}{}{\makenewline\emailsymbol\emaillink{\@emailtwo}}}
+  {}{}{\PackageWarning{cv}{patch e-mails 1 failed}}
+\patchcmd{\makecvhead}
+  {\ifthenelse{\isundefined{\@extrainfo}}{}{\makenewline\@extrainfo}}
+  {\ifthenelse{\isundefined{\@extrainfo}}{}{\makenewline\@extrainfo}%
+   \\[0.5em]%
+   \ifthenelse{\isundefined{\@email}}{}{\makenewline\emailsymbol\emaillink{\@email}}%
+   \ifthenelse{\isundefined{\@emailtwo}}{}{\makenewline\emailsymbol\emaillink{\@emailtwo}}}
+  {}{\PackageWarning{cv}{patch e-mails 2 failed}}
+\patchcmd{\makecvhead}
+  {\llap{\usebox{\makecvheaddetailsbox}}}
+  {\llap{\raisebox{\dimexpr\ht\makecvheadpicturebox-\ht\makecvheaddetailsbox\relax}{\usebox{\makecvheaddetailsbox}}\hspace*{-\cvheadshift}}}
+  {}{\PackageWarning{cv}{patch position failed}}
+\makeatother
+
 % Configuration des listes itemize
-\setlist[itemize]{leftmargin=1em, itemsep=0.3em, topsep=0.3em, label=-}
+\setlist[itemize]{leftmargin=1em, itemsep=0pt, parsep=0pt, topsep=0.35em, partopsep=0pt, label=-}
 
 % personal info 
 \name{Frédérique}{LECOURTIER}
-\title{Doctorante\\ \tiny \; \\ \tiny \;}
-\address{2 Rue Marie Hamm}{67\,000 STRASBOURG}{FRANCE}
-\phone[mobile]{(private)}
+\title{Docteure en mathématiques\\ \tiny \; \\ \tiny \;}
+\address{Strasbourg, France}{}{}
 \email{frederique.lecourtier@inria.fr}
 \emailtwo{frederique.lecourtier@gmail.com}
 \social[linkedin]{flecourtier}
 \social[github]{flecourtier}
+\social[orcid]{0009-0005-2924-6332}
 \extrainfo{\faGlobe~\href{https://flecourtier.github.io/}{flecourtier.github.io}}
 \photo[110pt][0pt]{Photo_CV.jpg}
 
@@ -62,12 +88,12 @@
 }
 
 % Commande pour lister plusieurs items avec des points de séparation
-\newcommand{\cvsep}{\space$\boldsymbol{\cdot}$\space}
-\NewDocumentCommand{\cvitems}{m}{%
-    \foreach \item [count=\i, remember=\i as \lastn] in {#1} {%
-        \ifnum\i=1 \item \else \cvsep \item \fi%
+\newcommand{\cvsep}{~$\boldsymbol{\cdot}$\space}
+\NewDocumentCommand{\cvitems}{sm}{{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000%
+    \foreach \item [count=\i, remember=\i as \lastn] in {#2} {%
+        \ifnum\i=1 \item\else \cvsep \item\fi%
     }%
-}
+\IfBooleanF{#1}{\par}}}
 
 \begin{document}
     \makecvtitle 
@@ -76,132 +102,140 @@
 
     \section{Thèmes de recherche}
 
-        \cvitems{Calcul scientifique, Apprentissage automatique guidé par la physique, Analyse numérique, Méthodes des éléments finis, Solveurs hybrides, Équations aux dérivées partielles, Estimation d'erreur}
+        \cvitems{Calcul scientifique, Machine learning scientifique (SciML), Analyse numérique, Équations aux dérivées partielles, Méthodes hybrides éléments finis~/ réseaux de neurones, Programmation différentiable}
 
     \section{Formations}
 
-        \cventry{2023 - 2026 \\ (en cours)}{\textbf{Doctorat}\normalfont\ en Mathématiques Appliquées}{Université de Strasbourg}{}{France}{
-            \textit{Équipe:} Mimesis, Centre Inria de l'Université de Lorraine. \\
-            \textit{Supervisé par:} Emmanuel Franck, Michel Duprez et Vanessa Lleras.
+        \cventry{2023 - 2026}{\textbf{Doctorat}\normalfont\ en Mathématiques}{Université de Strasbourg}{}{France}{
+            \raggedright\textit{Sujet :} Méthodes hybrides éléments finis et réseaux de neurones pour les EDP paramétriques. \\
+            \textit{Encadrement :} \mbox{Emmanuel Franck} (directeur), \mbox{Michel Duprez} et \mbox{Vanessa Lleras}. \\
+            \textit{Soutenue le :} 4 décembre 2026, IRMA, Strasbourg. \\
+            \textit{Jury :}
+            \begin{itemize}
+                \item Rapporteurs : Florian De Vuyst, Marco Picasso.
+                \item Examinateurs : Hélène Barucq, Alexandre Ern, Christophe Prud'homme.
+            \end{itemize}
+            \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/thesis/}{Manuscrit, résumés et diapositives de soutenance.}
         }
-        \cventry{2021 - 2023}{\textbf{Master}\normalfont\ Calcul Scientifique et Mathématiques de l'Information (CSMI)}{Université de Strasbourg}{}{France - Mention Bien}{}
-        \cventry{2018 - 2021}{\textbf{Licence}\normalfont\ en Mathématiques Appliquées}{Université de Strasbourg}{}{France - Mention Bien}{}
-        \cventry{2018}{\textbf{Baccalauréat}\normalfont\ Scientifique}{Lycée LeCorbusier}{Illkirch}{France}{}{}
+        \cventry{2021 - 2023}{\textbf{Master}\normalfont\ Calcul Scientifique et Mathématiques de l'Information (CSMI), mention Bien, \mbox{\textsl{Université de Strasbourg},~France}}{}{}{}{}
+        \cventry{2018 - 2021}{\textbf{Licence}\normalfont\ en Mathématiques Appliquées, mention Bien,\newline\mbox{\textsl{Université de Strasbourg},~France}}{}{}{}{}
+        \cventry{2018}{\textbf{Baccalauréat Scientifique}}{Lycée Le Corbusier}{Illkirch}{France}{}
 
     \section{Expériences}
 
-        \cventry{2023 - 2026 \\ (en cours)}{Doctorat\normalfont\ en Mathématiques Appliquées}{Mimesis}{Strasbourg}{France}
+        \cventry{À partir de \\ février 2027}{Chercheuse post-doctorante\normalfont\ -- Projet SPARCL}{M2N, Cnam}{Paris}{France}
         {%
-            \cvtags{Python, PyTorch, Jax, \Colorhref{https://fenicsproject.org/}{FEniCSx}, \Colorhref{https://www.scimba.org/}{ScimBa}}
-            \textit{Sujet:} Méthodes éléments finis et réseaux de neurones pour des EDPs paramétriques. \\
-            \textit{Objectifs:}
-            \begin{itemize}
-                \item Développer des méthodes hybrides combinant les méthodes éléments finis et les réseaux de neurones pour la résolution de problèmes d'équations aux dérivées partielles paramétriques.
-                \item Développer des méthodes scientifiques d'apprentissage automatique dans ScimBa (bibliothèque Python en cours de développement dans l'équipe-projet Macaron, Inria) pour la résolution de problèmes d'équations aux dérivées partielles paramétriques.
-            \end{itemize}
-            \textcolor{link}{\faLink} \Colorhref{https://github.com/flecourtier/EnrichedFEMUsingPINNs}{Dépôt GitHub.}
+            \textit{Sujet :} Modèles d'ordre réduit préservant la structure pour les lois de conservation. \\
+            \textit{Encadrement :} Camilla Fiorini.
         }
 
-        \cventry{2023 \\ (6 mois)}{Stage}{Mimesis}{Strasbourg}{France}
+        \cventry{2023 - 2026}{Doctorante}{Mimesis, Inria}{Strasbourg}{France}
         {%
-            \cvtags{Python, Tensorflow, PyTorch, \Colorhref{https://olddocs.fenicsproject.org/dolfin/latest/python/}{FEniCS}, GitHub, VSCode}
-            \textit{Sujet:} Méthodes éléments finis et réseaux de neurones pour la chirurgie augmentée. \\
-            \textit{Supervisé par:} Emmanuel Franck, Michel Duprez et Vanessa Lleras. \\
-            % \textit{Objectifs:} Introduction au sujet de thèse. \\
+            \textit{Sujet :} Méthodes hybrides éléments finis et réseaux de neurones pour les EDP paramétriques. \\
+            \textit{Encadrement :} Emmanuel Franck (directeur), Michel Duprez et Vanessa Lleras. \\
+            \textit{Travaux :}
+            \begin{itemize}
+                \item Enrichissement des espaces éléments finis de Lagrange par un a priori neuronal (PINNs), avec estimations d'erreur.
+                \item Implémentation de schémas de Galerkin différentiables en JAX dans la bibliothèque ScimBa.
+                \item Enrichissement des bases de Galerkin par des réseaux de neurones entraînés à travers le solveur.
+            \end{itemize}
+            \textcolor{link}{\faLink} \Colorhref{https://github.com/flecourtier/EnrichedFEMUsingPINNs}{Dépôt GitHub (éléments finis enrichis).} \qquad \textcolor{link}{\faLink} \Colorhref{https://github.com/flecourtier/thesis-learnable-methods}{Dépôt GitHub (méthodes apprenables).}
+        }
+
+        \cventry{2023 \\ (6 mois)}{Stage de M2}{Mimesis, Inria}{Strasbourg}{France}
+        {%
+            Stage préparatoire au doctorat, avec la même équipe d'encadrement. \\[0.3em]
             \textcolor{link}{\faLink} \Colorhref{https://github.com/flecourtier/phifem_stage}{Dépôt GitHub.} \qquad \textcolor{link}{\faLink} \Colorhref{https://csmi.cemosis.fr/csmi-stages-2023/m2/_attachments/Lecourtier-Frédérique.pdf}{Rapport.}
         }
-        \cventry{2022 \\ (2 mois)}{Stage}{Cemosis}{Strasbourg}{France}
+        \cventry{2022 \\ (2 mois)}{Stage de M1}{Cemosis, IRMA}{Strasbourg}{France}
         {%
-            \cvtags{C++, Python, MPI, \Colorhref{https://docs.feelpp.org/home/index.html}{Feel++}, Antora, Sphinx, Doxygen, VSCode, CMake}
-            \textit{Sujet:} Méthode Parareal pour la résolution de l'équation de la chaleur en Feel++. \\
-            \textit{Supervisé par:} Christophe Prudhomme et Luca Berti. \\
-            \textit{Objectifs:}
-            \begin{itemize}
-                \item Comprendre et implémenter en Python et en C++, la méthode Parareal, méthode d'intégration parallèle en temps.
-                \item Implémenter la résolution de l'équation de la chaleur avec Feel++ (bibliothèque C++ développée dans l'équipe Cemosis, IRMA).
-            \end{itemize}
+            \textit{Sujet :} Méthode Parareal (parallélisation en temps) pour l'équation de la chaleur en Feel++. \\
+            \textit{Encadrement :} Christophe Prud'homme et Luca Berti. \\
+            \textit{Travaux :} implémentation en Python et en C++, puis application à l'équation de la chaleur. \\[0.3em]
             \textcolor{link}{\faLink} \Colorhref{https://github.com/master-csmi/2022-m1-lorenz}{Dépôt GitHub.} \qquad \textcolor{link}{\faLink} \Colorhref{https://csmi.cemosis.fr/csmi-stages-2022/m1/_attachments/Lecourtier-Frédérique.pdf}{Rapport.}
         }
 
     \section{Publications}
 
+        \cventry{(En prép.)}{\normalfont E. Franck, R. Imbach, V. Michel-Dansac, M. Boileau, \underline{F. Lecourtier}, V. Bertrand, \mbox{V. Italiano}, N. Pailliez, C. Rousselot, G. Sambataro, N. Schwencke. \textbf{\foreignlanguage{english}{ScimBa: From classical numerical methods to learnable solvers}}.}{}{}{}{}
+
+        \cventry{(En prép.)}{\normalfont M. Duprez, E. Franck, \underline{F. Lecourtier}, V. Lleras, V. Michel-Dansac. \textbf{\foreignlanguage{english}{Learnable Galerkin methods: neural enrichment of finite element bases trained through the solver}}.}{}{}{}{}
+
         \cventry{2026}{\normalfont H. Barucq, M. Duprez, F. Faucher, E. Franck, \underline{F. Lecourtier}, V. Lleras, V. Michel-Dansac, N. Victorion. \textbf{Enriching continuous Lagrange finite element approximation spaces using neural networks}. Mathematical Modelling and Numerical Analysis (M2AN).}{}{}{}{
             (\Colorhref{https://doi.org/10.1051/m2an/2026007}{pdf}), (\Colorhref{https://arxiv.org/abs/2502.04947}{pré-publication [arXiv}, \Colorhref{https://hal.science/hal-04935072v4/document}{HAL]})
         }
 
-    \section{Conférences, présentations et posters}
+    \section{Communications}
 
-        \cventry{2026\\3 Juillet}{SciCADE 2026}{George Square campus}{Édimbourg}{Royaume-Uni}{
+        \cventry{2026\\14 décembre}{NeuralFEM Workshop 2026}{IRMA}{Strasbourg}{France}{
+            \textcolor{link}{\faLink} \Colorhref{https://michelduprez.fr/neuralFEM/}{Site web.}
+        }
+
+        \cventry{2026\\24 novembre}{Séminaire EDP}{IRMA}{Strasbourg}{France}{
+            \textcolor{link}{\faLink} \Colorhref{https://irma.math.unistra.fr/index.html}{Site web.} \qquad \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/images/talks/2026_11_24.pdf}{Présentation.}
+        }
+
+        \cventry{2026\\10 novembre}{Séminaire MACS}{Institut IMAG}{Montpellier}{France}{
+            \textcolor{link}{\faLink} \Colorhref{https://imag.umontpellier.fr/?page_id=625&idsem=8}{Site web.} \qquad \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/images/talks/2026_11_10.pdf}{Présentation.}
+        }
+
+        \cventry{2026\\3 juillet}{SciCADE 2026}{George Square campus}{Édimbourg}{Royaume-Uni}{
             \textcolor{link}{\faLink} \Colorhref{https://scicade.org/}{Site web.} \qquad \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/images/talks/2026_07_03.pdf}{Présentation.}
         }
 
-        \cventry{2026\\4 Juin}{CANUM 2026}{}{Saint-Jacut-de-la-Mer}{France}{
+        \cventry{2026\\4 juin}{CANUM 2026}{}{Saint-Jacut-de-la-Mer}{France}{
             \textcolor{link}{\faLink} \Colorhref{https://canum2026.math.cnrs.fr/fr/}{Site web.} \qquad \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/images/talks/2026_06_04.pdf}{Présentation.}
         }
 
-        \cventry{2025\\17 Décembre}{Séminaire doctorant}{Institut IMAG}{Montpellier}{France}{
+        \cventry{2025\\17 décembre}{Séminaire des doctorants}{Institut IMAG}{Montpellier}{France}{
             \textcolor{link}{\faLink} \Colorhref{https://imag.umontpellier.fr/?page_id=625&idsem=596}{Site web.} \qquad \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/images/talks/2025_12_17.pdf}{Présentation.}
         }
 
-        \cventry{2025\\13-18 Juillet}{ICOSAHOM 2025}{Université McGill}{Montréal}{Canada}{
+        \cventry{2025\\15 juillet}{ICOSAHOM 2025}{Université McGill}{Montréal}{Canada}{
             \textcolor{link}{\faLink} \Colorhref{https://icosahom2025.org/}{Site web.} \qquad \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/images/talks/2025_07_15.pdf}{Présentation.}
         }
 
-        \cventry{2025\\24-26 Mars}{EMS-TAG-SciML-25}{École polytechnique de Milan}{Milan}{Italie}{
+        \cventry{2025\\24 mars}{EMS-TAG-SciML-25}{École polytechnique de Milan}{Milan}{Italie}{
             \textcolor{link}{\faLink} \Colorhref{https://www.mate.polimi.it/events/EMS-TAG-SciML-25/index.php}{Site web.} \qquad \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/images/posters/2025_03_24.pdf}{Poster.}
         }
 
-        \cventry{2025\\17-21 Février}{DTE \& AICOMAS 2025}{Arts et Métiers - ENSAM}{Paris}{France}{
+        \cventry{2025\\20 février}{DTE \& AICOMAS 2025}{Arts et Métiers - ENSAM}{Paris}{France}{
             \textcolor{link}{\faLink} \Colorhref{https://dte_aicomas_2025.iacm.info/organizers}{Site web.} \qquad \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/images/talks/2025_02_20.pdf}{Présentation.}
         }
 
-        \cventry{2024\\28-30 Octobre}{CJC-MA 2024}{École Normale Supérieure de Lyon}{Lyon}{France}{
+        \cventry{2024\\29 octobre}{CJC-MA 2024}{École Normale Supérieure de Lyon}{Lyon}{France}{
             \textcolor{link}{\faLink} \Colorhref{https://cjc-ma2024.sciencesconf.org/}{Site web.} \qquad \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/images/posters/2024_10_24.pdf}{Poster.}
         }
 
-        \cventry{2024\\8-12 Juillet}{SciML 2024}{UFR de mathématique et d'informatique}{Strasbourg}{France}{
+        \cventry{2024\\8 juillet}{SciML 2024}{UFR de mathématique et d'informatique}{Strasbourg}{France}{
             \textcolor{link}{\faLink} \Colorhref{https://irma.math.unistra.fr/~micheldansac/SciML2024/index.html}{Site web.} \qquad \textcolor{link}{\faLink} \Colorhref{https://flecourtier.github.io/images/posters/2024_07_08.pdf}{Poster.}
         }
 
-    \section{Expériences d'enseignement}
+    \section{Enseignement et médiation}
 
-        \cventry{2025 - 2026}{Mission de vacation}{UFR de mathématique et d'informatique}{Strasbourg}{France}{
-            50 h de travaux pratiques en informatique - L1 (Python) / L2 (Python). \\
-            14 h de cours intégrés en informatique - L2 (Python).
+        \cventry{2025 - 2026}{Vacataire}{UFR de mathématique et d'informatique}{Strasbourg}{France}{
+            50 h de travaux pratiques d'informatique en Python (L1, L2). \\
+            14 h de cours intégrés d'informatique en Python (L2).
         }
 
         \cventry{2025\\(3 jours)}{Rendez-vous des Jeunes Mathématiciennes et Informaticiennes (RJMI)}{UFR de mathématique et d'informatique}{Strasbourg}{France}{
-            Encadrement d'ateliers de recherche pour un groupe de lycéennes dans le cadre des RJMI.
+            Encadrement d'ateliers de recherche pour un groupe de lycéennes.
         }
 
-        \cventry{2024 - 2025}{Mission de vacation}{UFR de mathématique et d'informatique}{Strasbourg}{France}{
-            64 h de travaux pratiques en informatique - L1 (Python) / L2 (Python) / L3 (C++).
+        \cventry{2024 - 2025}{Vacataire}{UFR de mathématique et d'informatique}{Strasbourg}{France}{
+            64 h de travaux pratiques d'informatique en Python (L1, L2) et en C++ (L3).
         }
 
-        \cventry{2023 - 2024}{Mission de vacation}{UFR de mathématique et d'informatique}{Strasbourg}{France}{
-            50 h de travaux pratiques en informatique - L2 (Python) / L3 (C++).
+        \cventry{2023 - 2024}{Vacataire}{UFR de mathématique et d'informatique}{Strasbourg}{France}{
+            50 h de travaux pratiques d'informatique en Python (L2) et en C++ (L3).
         }
         
     \section{Compétences}
 
-        \cvitems{GitHub, Python, C++, C, Rust, LaTeX, PyTorch, JAX, ParaView, Gmsh, FEniCS}
-
-    \section{Référents}
-
-        \textbf{Directeur de thèse:}
-
-        Emmanuel Franck : \emaillink{emmanuel.franck@inria.fr}
-        
-        \smallskip
-        \textbf{Co-encadrants de thèse:}
-
-        Michel Duprez : \emaillink{michel.duprez@inria.fr}
-
-        Vanessa Lleras : \emaillink{vanessa.lleras@umontpellier.fr}
-
-        \smallskip
-        \textbf{Collaborateur:}
-
-        Victor Michel-Dansac: \emaillink{victor.michel-dansac@inria.fr}
+        \cvitem{Langages}{\cvitems*{Python, C++, C, Rust}}
+        \cvitem{Calcul sci.}{\cvitems*{FEniCSx, ScimBa, Feel++, Gmsh, ParaView}}
+        \cvitem{ML}{\cvitems*{PyTorch, JAX}}
+        \cvitem{Outils}{\cvitems*{Git/GitHub, LaTeX}}
+        \cvitem{Langues}{\cvitems*{Français (langue maternelle), Anglais (courant)}}
 
 \end{document}
