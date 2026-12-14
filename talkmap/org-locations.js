@@ -61,7 +61,7 @@ var addressPoints = [
     "longitude": 7.7631598,
     "type": "talk",
     "color": "#FF8C00",
-    "permalink": "/talks/2026-12-14-NeuralFEM"
+    "permalink": "/talks/2026-12-15-NeuralFEM"
   },
   {
     "description": "Combining Finite Element methods and Neural Networks to solve elliptic problem on complex 2D geometries<br />École Normale Supérieure de Lyon, Lyon, France",
